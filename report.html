@@ -1,0 +1,276 @@
+<title>TB CXR Screening Progress</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+/* Layout: single reading column like a lab report; figures break wider; light-box tiles for radiographs */
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --fg:#17212b; --muted:#5a6876; --line:#d9e0e6;
+  --accent:#0f6b78; --warn:#a4501b; --ok:#2f7a3c; --film:#0d1418; --hi:#e6f2f3;
+  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1519;--surface:#172026;--fg:#e3e9ee;--muted:#9aa8b4;--line:#2a363f;--accent:#4fb3c1;--warn:#e39a62;--ok:#7cc488;--film:#05090b;--hi:#16313a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1519;--surface:#172026;--fg:#e3e9ee;--muted:#9aa8b4;--line:#2a363f;--accent:#4fb3c1;--warn:#e39a62;--ok:#7cc488;--film:#05090b;--hi:#16313a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
+header{display:grid;gap:8px;border-bottom:1px solid var(--line);padding-bottom:24px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 4px;text-wrap:balance}
+h3{font-size:16px;margin:0}
+p{margin:0;max-width:68ch}
+section{display:grid;gap:14px;min-width:0}
+.meta{color:var(--muted);font-size:14px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono)}
+td.wrapcell{white-space:normal;min-width:220px}
+tr.best td{background:var(--hi);font-weight:500}
+.drop td{color:var(--warn);font-weight:500}
+ol.flow{margin:0;padding-left:22px;display:grid;gap:6px;max-width:68ch}
+figure{margin:0;display:grid;gap:8px}
+figure img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.callout{border-left:3px solid var(--warn);background:var(--surface);padding:14px 18px;border-radius:0 6px 6px 0;display:grid;gap:6px}
+.callout strong{color:var(--warn)}
+.callout.good{border-left-color:var(--ok)}
+.callout.good strong{color:var(--ok)}
+.case{display:grid;gap:8px}
+.case h3{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted)}
+.case h3 b{color:var(--fg);font-weight:600}
+.cams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cam{background:var(--film);border-radius:6px;padding:7px;display:grid;gap:6px;color:#dfe7ec;align-content:start}
+.cam img{width:100%;border-radius:3px;display:block}
+.cam .row{display:flex;justify-content:space-between;gap:4px;font-size:12.5px;flex-wrap:wrap;align-items:center}
+.cam .ver{font-family:var(--mono);font-size:12px;color:#9fb2bd}
+.pill{font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
+.pill.ok{color:#8fd49a}.pill.bad{color:#f0a36c}
+.cam .note{font-size:12px;line-height:1.4;color:#c4d0d7}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.box h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.box.up h3{color:var(--ok)}.box.down h3{color:var(--warn)}
+.box ul,ul.next{margin:0;padding-left:20px;display:grid;gap:6px;max-width:68ch;font-size:15px}
+code{font-family:var(--mono);font-size:.92em}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px}
+@media (max-width:520px){.cam .note{display:none}.cam .row{font-size:11.5px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Undergraduate thesis · East Delta University · progress report · 2 Dec 2026</div>
+  <h1>Chest X-ray TB screening model: Stage 1 results</h1>
+  <p class="meta">Stage 1 (TB vs Non-TB) is implemented and has gone through three versions (v1 → v2 → v3), each checked on an external hospital dataset. Stage 2 (drug-resistant vs drug-sensitive) is planned but not built: no drug-resistance-labelled X-rays have been obtained yet.</p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <div class="tablebox"><table>
+    <tr><th>Version</th><th>Change</th><th>External AUC (95% CI)</th><th>Sens.</th><th>Spec.</th></tr>
+    <tr><td>v1</td><td>Baseline</td><td class="num">0.770 (0.685–0.846)</td><td class="num">25.9%</td><td class="num">96.3%</td></tr>
+    <tr><td>v2</td><td>+ strong augmentation, label smoothing, border crop</td><td class="num">0.733 (0.637–0.817)</td><td class="num">62.1%</td><td class="num">82.5%</td></tr>
+    <tr class="best"><td>v3</td><td>+ lung segmentation (lungs only)</td><td class="num">0.804 (0.722–0.875)</td><td class="num">56.9%</td><td class="num">83.8%</td></tr>
+  </table></div>
+  <p class="meta">External = Montgomery County (USA), 138 images, never used for training. Same 138 images for all three versions.</p>
+</section>
+
+<section>
+  <h2>Pipeline</h2>
+  <ol class="flow">
+    <li><b>Pre-processing (v3):</b> a pretrained lung segmentation model (torchxrayvision PSPNet) finds both lungs; everything outside a slightly widened lung mask is blacked out and the image is cropped to the lungs.</li>
+    <li><b>Stage 1:</b> chest X-ray → TB or Non-TB (DenseNet121, ImageNet transfer learning).</li>
+    <li><b>Stage 2 (planned, not built yet):</b> if TB → drug-resistant (DR) or drug-sensitive (DS). Requires NIAID TB Portals images with per-patient resistance labels, which have not been downloaded yet. Even when built, DR status would need confirmation by DST / GeneXpert.</li>
+    <li><b>Explainability:</b> Grad-CAM heatmap shows which region of the X-ray drove each decision.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Data used for Stage 1</h2>
+  <div class="tablebox"><table>
+    <tr><th>Dataset</th><th>Role</th><th>TB</th><th>Non-TB</th></tr>
+    <tr><td>TBX11K (tb / health / sick-non-TB)</td><td>train / val / test</td><td class="num">800</td><td class="num">7,600</td></tr>
+    <tr><td>Tuberculosis Chest X-ray DB (Rahman et al.)</td><td>train / val / test</td><td class="num">700</td><td class="num">3,500</td></tr>
+    <tr><td>Montgomery County (NLM, USA)</td><td>external test only, never trained on</td><td class="num">58</td><td class="num">80</td></tr>
+  </table></div>
+  <p class="meta">Split 9,103 / 1,607 / 1,890 (train / val / test), grouped by patient. TBX11K's bundled Montgomery+Shenzhen folder was excluded. A perceptual-hash check found no Montgomery image inside the training data. In v3, 3 images where lung segmentation failed (rotated, tiny, or photographed film) were excluded, so the split was regenerated (9,100 / 1,607 / 1,890) and v3's internal test images are not identical to v1/v2's. The external set is identical across versions.</p>
+</section>
+
+<section>
+  <h2>Version 1: baseline and the problem it revealed</h2>
+  <p>224 px grayscale with CLAHE contrast enhancement · class-weighted cross-entropy (about 1 TB : 7 Non-TB) · AdamW, lr 1e-4, cosine schedule · 20 epochs, early stopping on validation AUC · decision threshold chosen on the validation set by Youden's J · AMD RX 6700 XT via DirectML · checkpoint/resume for power cuts.</p>
+  <p>Internal test AUC was 1.000, but on Montgomery it fell to 0.770 with only 15 of 58 TB cases detected. Grad-CAM showed why: on some images the model looked at the <b>"PA ERECT" text marker</b> and film edges instead of lung tissue (shortcut learning).</p>
+</section>
+
+<section>
+  <h2>Version 2: augmentation and calibration</h2>
+  <p>Stronger random rotation, shift, zoom, shear, contrast and blur; random erasing (cut-out); label smoothing 0.1 to reduce overconfidence; 8% border crop to remove edge markers.</p>
+  <figure>
+    <img src="figures/fig_augmentation.png" alt="One X-ray shown original, border-cropped, and with four random basic and four random strong augmentations">
+    <figcaption>What the model sees in training: original, 8% border crop, basic vs strong augmentation.</figcaption>
+  </figure>
+  <p>Sensitivity rose from 25.9% to 62.1% and the probabilities became less extreme, but external AUC did not improve (0.733), and Grad-CAM still found the text marker on some images. Markers inside the lung field area were not removed by the border crop.</p>
+</section>
+
+<section>
+  <h2>Version 3: lung segmentation</h2>
+  <figure>
+    <img src="figures/fig_lung_mask.png" alt="Top row: three Montgomery X-rays with PA ERECT text markers and abdomen visible. Bottom row: same images with only the lungs kept">
+    <figcaption>Top: original Montgomery images (0104, 0113, 0001). Bottom: lung-only input used by v3. Text markers, borders and abdomen are removed.</figcaption>
+  </figure>
+  <p>Applied to all 12,600 training images and the 138 external images; otherwise the same settings as v2 (no border crop needed). Threshold 0.459.</p>
+  <div class="two">
+    <figure>
+      <img src="results_v3/fig_training_curve.png" alt="v3 training loss falls from 0.64 to 0.46; validation AUC between 0.97 and 0.997, best at epoch 15">
+      <figcaption>v3 training. Best validation AUC 0.997 at epoch 15 (saved model). The AUC axis is zoomed: 0.97–1.00.</figcaption>
+    </figure>
+    <figure>
+      <img src="results_v3/fig_confusion.png" alt="Internal test: 6 of 214 TB missed. Montgomery: 33 of 58 TB detected, 13 of 80 normal flagged">
+      <figcaption>v3 confusion matrices. Montgomery: 33 of 58 TB detected (v1: 15), 13 of 80 normals flagged.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Full results</h2>
+  <div class="tablebox"><table>
+    <tr><th>Version</th><th>Set</th><th>AUC (95% CI)</th><th>Sens.</th><th>Spec.</th><th>F1</th><th>TB found</th></tr>
+    <tr><td>v1</td><td>Internal test</td><td class="num">1.000 (1.000–1.000)</td><td class="num">99.0%</td><td class="num">99.4%</td><td class="num">0.971</td><td class="num">199 / 201</td></tr>
+    <tr><td>v2</td><td>Internal test</td><td class="num">1.000 (0.999–1.000)</td><td class="num">100%</td><td class="num">98.3%</td><td class="num">0.933</td><td class="num">201 / 201</td></tr>
+    <tr><td>v3</td><td>Internal test</td><td class="num">0.998 (0.994–1.000)</td><td class="num">97.2%</td><td class="num">99.0%</td><td class="num">0.948</td><td class="num">208 / 214</td></tr>
+    <tr class="drop"><td>v1</td><td>Montgomery</td><td class="num">0.770 (0.685–0.846)</td><td class="num">25.9%</td><td class="num">96.3%</td><td class="num">0.395</td><td class="num">15 / 58</td></tr>
+    <tr class="drop"><td>v2</td><td>Montgomery</td><td class="num">0.733 (0.637–0.817)</td><td class="num">62.1%</td><td class="num">82.5%</td><td class="num">0.667</td><td class="num">36 / 58</td></tr>
+    <tr class="drop"><td>v3</td><td>Montgomery</td><td class="num">0.804 (0.722–0.875)</td><td class="num">56.9%</td><td class="num">83.8%</td><td class="num">0.635</td><td class="num">33 / 58</td></tr>
+  </table></div>
+  <p class="meta">Thresholds (chosen on validation): v1 0.090, v2 0.518, v3 0.459. AUC does not depend on the threshold; sensitivity and specificity do.</p>
+  <div class="callout">
+    <strong>The confidence intervals overlap</strong>
+    <p>With 138 external images the separate intervals are wide, so a paired test on the same images was run (next section).</p>
+  </div>
+</section>
+
+<section>
+  <h2>Statistical comparison (DeLong test)</h2>
+  <p>Paired DeLong test on the same 138 Montgomery images. It asks whether the difference in AUC between two versions is larger than chance.</p>
+  <div class="tablebox"><table>
+    <tr><th>Comparison</th><th>AUC difference (95% CI)</th><th>p-value</th><th>Result</th></tr>
+    <tr class="best"><td>v3 vs v2 (effect of lung masking alone)</td><td class="num">+0.071 (+0.001 to +0.141)</td><td class="num">0.047</td><td>Significant</td></tr>
+    <tr><td>v3 vs v1</td><td class="num">+0.034 (−0.050 to +0.117)</td><td class="num">0.43</td><td>Not significant</td></tr>
+    <tr><td>v2 vs v1</td><td class="num">−0.037 (−0.109 to +0.034)</td><td class="num">0.31</td><td>Not significant</td></tr>
+  </table></div>
+  <div class="two">
+    <figure>
+      <img src="results_compare/fig_roc_external.png" alt="ROC curves on Montgomery: v3 green line lies above v1 and v2 over most of the range">
+      <figcaption>ROC curves on Montgomery. v3 (green) is highest at low false-positive rates.</figcaption>
+    </figure>
+    <div style="display:grid;gap:12px;align-content:start">
+      <p><b>Reading:</b> with the same augmentation and settings, adding lung segmentation raised external AUC significantly (p = 0.047, close to the 0.05 limit, so modest evidence). The overall gain from v1 to v3 is not statistically significant with 138 images.</p>
+      <p><b>Screening threshold:</b> a threshold set on validation for 90% sensitivity (0.916) gave only 46.6% sensitivity (specificity 96.3%) on Montgomery. A threshold tuned at one site does not carry over to another, so a new hospital would need local calibration.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Grad-CAM: where each version looks</h2>
+  <p>Red/yellow marks the region that most influenced the prediction. Numbers are P(TB). v3 heatmaps are on the lung-only image.</p>
+
+  <div class="case">
+    <h3><b>MCUCXR_0104</b> · actual TB</h3>
+    <div class="cams">
+      <div class="cam"><img src="gradcam/gradcam_stage1_mc_MCUCXR_0104_1.png" alt="v1 heatmap on PA ERECT marker"><div class="row"><span class="ver">v1 · 0.48</span><span class="pill bad">shortcut</span></div><div class="note">Text marker</div></div>
+      <div class="cam"><img src="gradcam_v2/gradcam_stage1_mc_MCUCXR_0104_1.png" alt="v2 heatmap mixed apex and marker"><div class="row"><span class="ver">v2 · 0.985</span><span class="pill bad">mixed</span></div><div class="note">Apex + marker</div></div>
+      <div class="cam"><img src="gradcam_v3/gradcam_stage1_mc_MCUCXR_0104_1.png" alt="v3 heatmap on left upper lobe"><div class="row"><span class="ver">v3 · 0.998</span><span class="pill ok">lung</span></div><div class="note">Left upper lobe</div></div>
+    </div>
+  </div>
+
+  <div class="case">
+    <h3><b>MCUCXR_0108</b> · actual TB</h3>
+    <div class="cams">
+      <div class="cam"><img src="gradcam/gradcam_stage1_mc_MCUCXR_0108_1.png" alt="v1 heatmap on left upper lobe"><div class="row"><span class="ver">v1 · 0.91</span><span class="pill ok">correct</span></div><div class="note">Left upper lobe</div></div>
+      <div class="cam"><img src="gradcam_v2/gradcam_stage1_mc_MCUCXR_0108_1.png" alt="v2 heatmap on lung"><div class="row"><span class="ver">v2 · 0.71</span><span class="pill ok">correct</span></div><div class="note">Lung</div></div>
+      <div class="cam"><img src="gradcam_v3/gradcam_stage1_mc_MCUCXR_0108_1.png" alt="v3 heatmap on left upper lobe"><div class="row"><span class="ver">v3 · 0.995</span><span class="pill ok">correct</span></div><div class="note">Left upper lobe, consistent</div></div>
+    </div>
+  </div>
+
+  <div class="case">
+    <h3><b>MCUCXR_0113</b> · actual TB</h3>
+    <div class="cams">
+      <div class="cam"><img src="gradcam/gradcam_stage1_mc_MCUCXR_0113_1.png" alt="v1 heatmap over lower zone and abdomen"><div class="row"><span class="ver">v1 · 0.00008</span><span class="pill bad">missed</span></div><div class="note">Abdomen; overconfident</div></div>
+      <div class="cam"><img src="gradcam_v2/gradcam_stage1_mc_MCUCXR_0113_1.png" alt="v2 heatmap on lung"><div class="row"><span class="ver">v2 · 0.254</span><span class="pill bad">missed</span></div><div class="note">Moves to lung</div></div>
+      <div class="cam"><img src="gradcam_v3/gradcam_stage1_mc_MCUCXR_0113_1.png" alt="v3 heatmap on right upper and mid lung"><div class="row"><span class="ver">v3 · 0.279</span><span class="pill bad">missed</span></div><div class="note">Right lung; uncertain</div></div>
+    </div>
+  </div>
+
+  <div class="case">
+    <h3><b>MCUCXR_0001</b> · actual Normal</h3>
+    <div class="cams">
+      <div class="cam"><img src="gradcam/gradcam_stage1_mc_MCUCXR_0001_0.png" alt="v1 heatmap on mediastinum"><div class="row"><span class="ver">v1 · 0.000003</span><span class="pill ok">correct</span></div><div class="note">Mediastinum</div></div>
+      <div class="cam"><img src="gradcam_v2/gradcam_stage1_mc_MCUCXR_0001_0.png" alt="v2 heatmap on ERECT marker"><div class="row"><span class="ver">v2 · 0.39</span><span class="pill bad">marker</span></div><div class="note">Correct, but on marker</div></div>
+      <div class="cam"><img src="gradcam_v3/gradcam_stage1_mc_MCUCXR_0001_0.png" alt="v3 heatmap near left hilum"><div class="row"><span class="ver">v3 · 0.296</span><span class="pill ok">correct</span></div><div class="note">Hilum area</div></div>
+    </div>
+  </div>
+
+  <div class="callout good">
+    <strong>Shortcut removed</strong>
+    <p>In v3, attention is inside the lungs on all four images. Image 0104, which v1 classified from the text marker, is now classified from the upper lobe, the typical TB location.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What lung masking changed</h2>
+  <div class="lists">
+    <div class="box up">
+      <h3>Improved</h3>
+      <ul>
+        <li>Best external AUC so far: 0.804 (v1 0.770, v2 0.733).</li>
+        <li>Grad-CAM attention stays inside the lungs; no text markers, borders or abdomen.</li>
+        <li>More confident on true TB: 0108 rose from 0.71 to 0.995.</li>
+        <li>No extreme overconfident errors: 0113 went from 0.00008 (v1) to 0.279.</li>
+        <li>Internal–external AUC gap shrank from 0.23 (v1) to 0.19.</li>
+        <li>Slightly fewer false positives on Montgomery: 14 → 13.</li>
+      </ul>
+    </div>
+    <div class="box down">
+      <h3>Worse or unsolved</h3>
+      <ul>
+        <li>Sensitivity 62.1% → 56.9% (3 more TB missed), mainly from the lower threshold; F1 0.667 → 0.635.</li>
+        <li>25 of 58 Montgomery TB cases still missed: not good enough for screening.</li>
+        <li>Subtle TB is not separated from normal: 0113 (TB) scores 0.279, 0001 (normal) 0.296.</li>
+        <li>Internal test dropped slightly (AUC 1.000 → 0.998), expected once the shortcut is gone.</li>
+        <li>Extra dependency: segmentation adds a step and failed on 3 of 12,600 images. New images must be masked before prediction.</li>
+        <li>Findings at the lung edge (e.g. pleural effusion) may be partly cut off.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>Limitations to state in the thesis</strong>
+    <p>Montgomery was used to compare all three versions, so it is no longer completely unseen. Lung masking was the final change and was chosen from the Grad-CAM evidence, not from the Montgomery score. Only one external dataset (138 images) has been tested.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Working demo</h2>
+  <p>A local web application (<code>START_DEMO.bat</code>) runs the complete pipeline: upload a chest X-ray, automatic lung segmentation, TB score with decision threshold, Grad-CAM, and a printable / PDF report with patient details and disclaimers. It runs offline on a laptop CPU in about 1–2 seconds per image. Uploaded images are not stored.</p>
+</section>
+
+<section>
+  <h2>Paper draft (Stage 1)</h2>
+  <p>A full 6-page IEEE conference draft is written. It follows the agreed structure: Introduction, Related Work, Dataset Description, Methodology, Experiments and Results, Limitations, Future Work, Conclusion. It has 18 references, 5 of them recent (2024–2026) IEEE papers, and the research gap is taken from those papers. Each reference and every number quoted from it was checked against the original source. The LaTeX version on Overleaf is in progress.</p>
+</section>
+
+<section>
+  <h2>Next steps</h2>
+  <ul class="next">
+    <li><b>Architecture comparison (optional):</b> DenseNet121 vs ResNet50 vs EfficientNet-B0 on the lung-masked data.</li>
+    <li><b>Paper:</b> English translation and LaTeX (Overleaf) version of the Stage 1 draft.</li>
+    <li><b>Stage 2 (DR vs DS), not started:</b> the TB Portals imaging agreement is signed (recipient: Kalpita Chakraborty, 25 Nov 2026) and access to the imaging share has been granted, but no images or resistance labels have been downloaded yet. Once they are, train with a patient-level split and check for overlap with Stage 1 training images (the Rahman TB images come from TB Portals). Published work suggests an AUC of about 0.7–0.85 is realistic.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Code: <code>train.py</code>, <code>predict.py</code>, <code>common.py</code>, <code>make_lung_masked.py</code>, <code>compare_models.py</code>, <code>app.py</code>. Research prototype, not for clinical diagnosis.</span>
+  <span>Lung segmentation: torchxrayvision PSPNet (trained on ChestX-Det). TB Portals citation: Rosenthal A. et al., J Clin Microbiol 2017, doi:10.1128/JCM.01013-17.</span>
+</footer>
+</div>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}TB X-ray Screening{% endblock %}</title>
+<style>
+:root{
+  --bg:#eef2f5; --paper:#ffffff; --fg:#16212b; --muted:#5b6a78; --line:#d6dee5;
+  --accent:#0f6b78; --accent-ink:#ffffff;
+  --tb:#a3311c; --tb-bg:#fbebe6; --mid:#8a5a00; --mid-bg:#fdf3dc; --ok:#246b34; --ok-bg:#e7f4ea;
+  --film:#0c1317;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --mono:Consolas,"Cascadia Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
+.top{background:var(--accent);color:var(--accent-ink)}
+.top .in{max-width:960px;margin:0 auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:600;font-size:17px;letter-spacing:.01em}
+.brand small{display:block;font-weight:400;font-size:12.5px;opacity:.85}
+main{max-width:960px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:15px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);
+  padding:9px 16px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent)}
+.top .btn{border-color:#fff;background:#fff;color:var(--accent)}
+.top .btn.ghost{background:transparent;color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+input,select,textarea{font:inherit;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+textarea{min-height:64px;resize:vertical}
+.error{background:var(--tb-bg);color:var(--tb);border:1px solid #ecc3b8;border-radius:6px;padding:12px 14px;font-weight:600}
+.disclaimer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand">TB Chest X-ray Screening<small>Research prototype · undergraduate thesis, East Delta University</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">{% block actions %}{% endblock %}</div>
+</div></div>
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

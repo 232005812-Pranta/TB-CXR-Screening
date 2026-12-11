@@ -1,0 +1,20 @@
+# Python environment and caches (each computer makes its own with SETUP_LAPTOP.bat)
+.venv/
+__pycache__/
+*.pyc
+
+# Lung segmentation weights: 260 MB, too big for GitHub; SETUP_LAPTOP.bat downloads them
+model/pspnet_chestxray_best_model_4.pth
+
+# Datasets and training outputs: never upload (size + dataset licences)
+data/
+raw/
+code/runs*/
+*.dcm
+*.nii
+*.zip
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

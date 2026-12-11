@@ -1,0 +1,11 @@
+torch>=2.2
+torchvision>=0.17
+numpy
+pandas
+scikit-learn
+scipy
+opencv-python
+matplotlib
+tqdm
+torchxrayvision==1.5.7
+flask>=3.0

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block head %}
+<style>
+.drop{border:2px dashed var(--line);border-radius:8px;padding:22px;display:grid;gap:10px;justify-items:center;text-align:center;cursor:pointer;background:#fafcfd}
+.drop.over{border-color:var(--accent);background:#eaf5f6}
+.drop img{max-height:260px;max-width:100%;border-radius:4px;display:none;background:#000}
+.drop input{display:none}
+.samples{display:flex;flex-wrap:wrap;gap:8px}
+.samples a{font-family:var(--mono);font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:var(--fg);text-decoration:none;background:#fafcfd}
+.samples a:hover{border-color:var(--accent);color:var(--accent)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+{% endblock %}
+{% block body %}
+<section class="card" style="display:grid;gap:6px">
+  <h1>Upload a chest X-ray</h1>
+  <p class="muted">The system finds the lungs, checks for signs of tuberculosis (Stage 1: TB vs Non-TB), shows which area drove the decision, and makes a printable report. Images and details stay on this computer and are not saved.</p>
+</section>
+
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form class="card" action="/analyse" method="post" enctype="multipart/form-data" id="form" style="display:grid;gap:20px">
+  <div>
+    <h2>1 · X-ray image</h2>
+    <label class="drop" id="drop">
+      <img id="preview" alt="Selected X-ray preview">
+      <span id="droptext"><b>Click to choose</b> or drag an image here<br><span class="muted">Frontal (PA/AP) chest X-ray · PNG, JPG, BMP, TIFF</span></span>
+      <input type="file" name="xray" id="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/*">
+    </label>
+  </div>
+
+  <div>
+    <h2>2 · Patient details <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional, printed on the report only)</span></h2>
+    <div class="grid2">
+      <label>Patient name<input name="name" value="{{ patient.name or '' }}" autocomplete="off"></label>
+      <label>Patient ID<input name="pid" value="{{ patient.pid or '' }}" autocomplete="off"></label>
+      <label>Age<input name="age" value="{{ patient.age or '' }}" inputmode="numeric" autocomplete="off"></label>
+      <label>Sex<select name="sex">
+        {% for s in ["", "Male", "Female", "Other"] %}<option {% if patient.sex == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select></label>
+      <label>Referred by<input name="referred" value="{{ patient.referred or '' }}" autocomplete="off"></label>
+    </div>
+    <label style="margin-top:14px">Clinical notes<textarea name="notes">{{ patient.notes or '' }}</textarea></label>
+  </div>
+
+  <div class="row">
+    <button class="btn" type="submit" id="go">Analyse X-ray</button>
+    <span class="muted" id="wait" style="display:none">Analysing… finding lungs and running the model (a few seconds)</span>
+  </div>
+</form>
+
+{% if samples %}
+<section class="card" style="display:grid;gap:10px">
+  <h2>Quick demo: sample images</h2>
+  <p class="muted">One click runs the analysis on a sample from the test data (mc = Montgomery external set, rah = Rahman dataset; _1 / Tuberculosis = TB, _0 / Normal = normal).</p>
+  <div class="samples">{% for s in samples %}<a href="/sample/{{ s }}" class="sample">{{ s }}</a>{% endfor %}</div>
+</section>
+{% endif %}
+
+<p class="disclaimer">Research prototype for an undergraduate thesis. Not a medical device and not a diagnosis. Results must be confirmed by a qualified clinician and laboratory tests (sputum microscopy / GeneXpert).</p>
+
+<script>
+const drop=document.getElementById('drop'),file=document.getElementById('file'),prev=document.getElementById('preview'),txt=document.getElementById('droptext');
+function show(f){if(!f)return;const r=new FileReader();r.onload=e=>{prev.src=e.target.result;prev.style.display='block';txt.innerHTML='<b>'+f.name.replace(/[<>&]/g,'')+'</b><br><span class="muted">Click to choose a different image</span>'};r.readAsDataURL(f)}
+file.addEventListener('change',()=>show(file.files[0]));
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length){file.files=e.dataTransfer.files;show(file.files[0])}});
+function busy(){const b=document.getElementById('go');b.disabled=true;b.textContent='Analysing…';document.getElementById('wait').style.display='inline'}
+document.getElementById('form').addEventListener('submit',busy);
+document.querySelectorAll('.sample').forEach(a=>a.addEventListener('click',busy));
+</script>
+{% endblock %}
