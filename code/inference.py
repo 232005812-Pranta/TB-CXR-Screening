@@ -15,7 +15,7 @@ def load_model(ckpt, dev):
 def classify(model, layer, gray, dev, size=224, crop=0.0, cam_thr=0.5):
     """gray: uint8 image as the model expects it (already lung-masked for v3).
     Returns P(positive class), the 224px model input, and a Grad-CAM heatmap (0..1, same size as gray)
-    of the decided class: positive if p >= cam_thr. cam_thr=0.5 = argmax, as in the thesis figures."""
+    of the decided class: positive if p >= cam_thr. cam_thr=0.5 = argmax, as in the project figures."""
     img = prep_cxr(gray, size, crop=crop)
     x = get_transforms(False)(img).unsqueeze(0).to(dev).requires_grad_(True)
     with torch.no_grad():

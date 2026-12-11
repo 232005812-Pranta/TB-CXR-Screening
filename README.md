@@ -1,6 +1,6 @@
 # TB Chest X-ray Screening: Cross-Dataset Reliability (Stage 1)
 
-Undergraduate thesis project, Dept. of Computer Science and Engineering, East Delta University.
+Undergraduate project, Dept. of Computer Science and Engineering, East Delta University.
 **Team:** Kalpita Chakraborty, Shahria Khanom Nowrin, Pranta Dey · **Supervisor:** Antu Chowdhury
 
 The project takes a chest X-ray (CXR) and does three things:

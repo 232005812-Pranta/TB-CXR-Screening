@@ -110,7 +110,7 @@ def main():
     best, patience, bad, start = -1.0, 6, 0, 0
     ckpt = os.path.join(out_dir, "best.pt")
     last = os.path.join(out_dir, "last.pt")        # save point, rewritten every epoch
-    hist = os.path.join(out_dir, "history.csv")    # epoch,train_loss,val_auc (for thesis plots)
+    hist = os.path.join(out_dir, "history.csv")    # epoch,train_loss,val_auc (for project plots)
     if a.resume and os.path.exists(last):
         r = torch.load(last, map_location="cpu", weights_only=True)
         model.load_state_dict(r["state"]); opt.load_state_dict(r["opt"]); sched.load_state_dict(r["sched"])

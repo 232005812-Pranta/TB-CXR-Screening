@@ -1,4 +1,4 @@
-"""Thesis figures from a finished run: training curve + confusion matrices.
+"""Project figures from a finished run: training curve + confusion matrices.
 
 python make_figures.py --run runs_full\\stage1_densenet121
 """

@@ -1,4 +1,4 @@
-"""Thesis figure: one X-ray as the model sees it with basic vs strong augmentation.
+"""Project figure: one X-ray as the model sees it with basic vs strong augmentation.
 
 python show_augment.py --image ..\\data\\stage1_external\\tb\\mc_MCUCXR_0104_1.png --crop 0.08
 """
